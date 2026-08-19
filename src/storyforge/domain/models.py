@@ -35,6 +35,15 @@ class ArtifactKind(StrEnum):
     EXPORT = "export"
 
 
+class RunState(StrEnum):
+    PENDING = "PENDING"
+    RUNNING = "RUNNING"
+    AWAITING_APPROVAL = "AWAITING_APPROVAL"
+    SUCCEEDED = "SUCCEEDED"
+    FAILED = "FAILED"
+    CANCELLED = "CANCELLED"
+
+
 class NodeRun(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
 
@@ -94,4 +103,35 @@ class ArtifactManifest(BaseModel):
     uri: str
     size_bytes: int = Field(ge=0)
     parent_ids: list[str] = Field(default_factory=list)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+
+class Project(BaseModel):
+    schema_version: str = "1.0"
+    id: str
+    title: str = Field(min_length=1)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+
+class WorkflowRun(BaseModel):
+    schema_version: str = "1.0"
+    id: str
+    project_id: str
+    workflow_id: str
+    workflow_version: str
+    state: RunState = RunState.PENDING
+    spent: Decimal = Field(default=Decimal("0"), ge=0)
+    currency: str = "CNY"
+    pause_reason: str | None = None
+    budget_override_approved: bool = False
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+
+class Approval(BaseModel):
+    schema_version: str = "1.0"
+    id: str
+    run_id: str
+    node_id: str
+    actor: str
+    kind: str
     created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
