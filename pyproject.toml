@@ -15,6 +15,7 @@ dependencies = [
   "ebooklib>=0.19,<1",
   "fastapi>=0.116,<1",
   "httpx>=0.28,<1",
+  "imageio-ffmpeg>=0.6,<1",
   "keyring>=25.6,<26",
   "pydantic>=2.11,<3",
   "python-docx>=1.2,<2",
@@ -56,4 +57,3 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
 python_version = "3.12"
 strict = true
 packages = ["storyforge"]
-
