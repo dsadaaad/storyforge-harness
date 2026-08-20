@@ -23,9 +23,7 @@ class WorkflowExecutor:
         self.database = database
         self.providers = providers
 
-    def start(
-        self, project_id: str, workflow: WorkflowSpec, budget: BudgetPolicy
-    ) -> WorkflowRun:
+    def start(self, project_id: str, workflow: WorkflowSpec, budget: BudgetPolicy) -> WorkflowRun:
         return self.database.create_run(project_id, workflow, budget)
 
     async def execute(self, run_id: str) -> WorkflowRun:
@@ -52,9 +50,7 @@ class WorkflowExecutor:
             request = self._request_for(spec)
             estimate = await provider.estimate(request)
             projected = run.spent + estimate.amount
-            decision = budget.decide(
-                projected, override_approved=run.budget_override_approved
-            )
+            decision = budget.decide(projected, override_approved=run.budget_override_approved)
             if decision is BudgetDecision.PAUSE:
                 self.database.save_node_run(run_id, node)
                 return self.database.update_run(

@@ -40,9 +40,6 @@ def test_workflow_rejects_unknown_dependency() -> None:
             {
                 "id": "broken",
                 "version": "1.0",
-                "nodes": [
-                    {"id": "a", "kind": "mock.text", "depends_on": ["missing"]}
-                ],
+                "nodes": [{"id": "a", "kind": "mock.text", "depends_on": ["missing"]}],
             }
         )
-

@@ -1,0 +1,20 @@
+id: novel-production
+version: "1.0"
+nodes:
+  - id: premise
+    kind: mock.text
+    config:
+      prompt: 生成故事前提与主题
+  - id: story-bible
+    kind: mock.text
+    depends_on: [premise]
+    config:
+      prompt: 生成世界观、人物、时间线与伏笔账本
+  - id: gate-a
+    kind: approval
+    depends_on: [story-bible]
+  - id: chapters
+    kind: mock.text
+    depends_on: [gate-a]
+    config:
+      prompt: 根据章节契约生成并审校正文

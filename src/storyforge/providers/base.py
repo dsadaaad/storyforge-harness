@@ -24,6 +24,31 @@ class JobStatus(StrEnum):
     CANCELLED = "CANCELLED"
 
 
+class ProviderProtocol(StrEnum):
+    DASHSCOPE = "dashscope"
+    FAL_QUEUE = "fal-queue"
+    OPENAI_COMPATIBLE = "openai-compatible"
+    ANTHROPIC = "anthropic"
+    GEMINI = "gemini"
+    OLLAMA = "ollama"
+    COMFYUI = "comfyui"
+    GENERIC_ASYNC = "generic-async"
+
+
+class ProviderManifest(BaseModel):
+    schema_version: str = "1.0"
+    id: str
+    display_name: str
+    protocol: ProviderProtocol
+    capabilities: set[Capability]
+    base_url: str
+    credential_name: str | None = None
+    default_models: dict[Capability, str] = Field(default_factory=dict)
+    submit_paths: dict[Capability, str] = Field(default_factory=dict)
+    local: bool = False
+    supports_cancel: bool = True
+
+
 class ProviderHealth(BaseModel):
     available: bool
     detail: str = ""
@@ -46,6 +71,7 @@ class ProviderJob(BaseModel):
     provider: str
     capability: Capability
     idempotency_key: str
+    route: str | None = None
 
 
 class ProviderResult(BaseModel):
@@ -60,9 +86,7 @@ class Provider(Protocol):
 
     async def estimate(self, request: GenerationRequest) -> CostEstimate: ...
 
-    async def submit(
-        self, request: GenerationRequest, idempotency_key: str
-    ) -> ProviderJob: ...
+    async def submit(self, request: GenerationRequest, idempotency_key: str) -> ProviderJob: ...
 
     async def poll(self, job: ProviderJob) -> ProviderResult: ...
 
@@ -84,3 +108,6 @@ class ProviderRegistry:
             return self._providers[provider_name]
         except KeyError as error:
             raise KeyError(f"provider not registered: {provider_name}") from error
+
+    def items(self) -> list[tuple[str, Provider]]:
+        return sorted(self._providers.items())

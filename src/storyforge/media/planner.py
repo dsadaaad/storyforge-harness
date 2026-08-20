@@ -21,7 +21,7 @@ class ScreenplayAdapter:
         for chapter in chapters:
             sentences = [
                 sentence.strip()
-                for sentence in re.split(r"[。！？!?]+", chapter.content)
+                for sentence in re.split(r"[。！？!?]+", chapter.content)  # noqa: RUF001
                 if sentence.strip()
             ]
             shots: list[Shot] = []

@@ -28,13 +28,18 @@ class StoryMemory:
     def close(self) -> None:
         self.connection.close()
 
-    def remember(
-        self, kind: str, title: str, content: str, *, chapter: int | None
-    ) -> None:
+    def remember(self, kind: str, title: str, content: str, *, chapter: int | None) -> None:
         with self.connection:
             self.connection.execute(
                 "INSERT INTO story_memory(kind, title, content, chapter) VALUES (?, ?, ?, ?)",
                 (kind, title, content, chapter),
+            )
+
+    def remember_many(self, records: list[tuple[str, str, str, int | None]]) -> None:
+        with self.connection:
+            self.connection.executemany(
+                "INSERT INTO story_memory(kind, title, content, chapter) VALUES (?, ?, ?, ?)",
+                records,
             )
 
     def recall(self, query: str, *, limit: int = 10) -> list[MemoryHit]:

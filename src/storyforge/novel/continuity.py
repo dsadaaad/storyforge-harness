@@ -4,9 +4,7 @@ from storyforge.domain.story import ChapterContract, ContinuityIssue, Manuscript
 
 
 class ContinuityChecker:
-    def check(
-        self, chapter: ManuscriptChapter, contract: ChapterContract
-    ) -> list[ContinuityIssue]:
+    def check(self, chapter: ManuscriptChapter, contract: ChapterContract) -> list[ContinuityIssue]:
         issues: list[ContinuityIssue] = []
         for term in contract.required_terms:
             if term not in chapter.content:

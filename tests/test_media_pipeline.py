@@ -29,9 +29,7 @@ def test_screenplay_adapter_creates_scene_and_shot_contracts() -> None:
 
 
 def test_anime_timeline_fills_exact_target_with_mostly_keyframe_motion() -> None:
-    timeline = TimelinePlanner().plan(
-        _screenplay(), VisualMode.ANIME, target_duration_seconds=300
-    )
+    timeline = TimelinePlanner().plan(_screenplay(), VisualMode.ANIME, target_duration_seconds=300)
 
     assert sum(clip.duration_seconds for clip in timeline.clips) == 300
     assert timeline.width == 1920

@@ -1,0 +1,41 @@
+id: episode-anime
+version: "1.0"
+nodes:
+  - id: story
+    kind: mock.text
+    config:
+      prompt: 生成动漫单集剧本
+  - id: gate-a
+    kind: approval
+    depends_on: [story]
+  - id: storyboard
+    kind: mock.image
+    depends_on: [gate-a]
+    config:
+      prompt: 生成角色设定、关键帧与动画分镜
+  - id: gate-b
+    kind: approval
+    depends_on: [storyboard]
+  - id: shots
+    kind: mock.video
+    depends_on: [gate-b]
+    config:
+      prompt: 生成重点动漫视频镜头
+  - id: voice
+    kind: mock.speech
+    depends_on: [gate-b]
+    config:
+      prompt: 生成角色配音
+  - id: rough-cut
+    kind: mock.video
+    depends_on: [shots, voice]
+    config:
+      prompt: 合成动漫粗剪
+  - id: gate-c
+    kind: approval
+    depends_on: [rough-cut]
+  - id: export
+    kind: mock.video
+    depends_on: [gate-c]
+    config:
+      prompt: 输出动漫主片

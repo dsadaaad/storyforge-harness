@@ -106,6 +106,16 @@ class ArtifactManifest(BaseModel):
     created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
 
+class GenerationProvenance(BaseModel):
+    schema_version: str = "1.0"
+    provider_id: str
+    model: str
+    prompt_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    input_artifact_ids: list[str] = Field(default_factory=list)
+    parameters: dict[str, object] = Field(default_factory=dict)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+
 class Project(BaseModel):
     schema_version: str = "1.0"
     id: str

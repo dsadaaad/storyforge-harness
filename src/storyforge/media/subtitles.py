@@ -25,8 +25,7 @@ def write_srt(cues: list[SubtitleCue], path: Path) -> Path:
 
 def write_vtt(cues: list[SubtitleCue], path: Path) -> Path:
     blocks = [
-        f"{_timestamp(cue.start_seconds, '.')} --> "
-        f"{_timestamp(cue.end_seconds, '.')}\n{cue.text}"
+        f"{_timestamp(cue.start_seconds, '.')} --> {_timestamp(cue.end_seconds, '.')}\n{cue.text}"
         for cue in cues
     ]
     path.write_text("WEBVTT\n\n" + "\n\n".join(blocks) + "\n", encoding="utf-8")

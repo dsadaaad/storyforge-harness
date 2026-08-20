@@ -39,4 +39,3 @@ class ArtifactStore:
         if self.root not in target.parents:
             raise ValueError("artifact path escapes store root")
         return target
-

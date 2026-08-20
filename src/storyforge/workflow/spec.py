@@ -51,4 +51,3 @@ class WorkflowSpec(BaseModel):
                 if incoming[child] == 0:
                     ready.append(child)
         return ordered
-

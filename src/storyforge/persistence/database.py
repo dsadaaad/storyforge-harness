@@ -104,9 +104,11 @@ class Database:
 
     def get_project(self, project_id: str) -> Project:
         with self.engine.connect() as connection:
-            row = connection.execute(
-                select(projects).where(projects.c.id == project_id)
-            ).mappings().one()
+            row = (
+                connection.execute(select(projects).where(projects.c.id == project_id))
+                .mappings()
+                .one()
+            )
         return Project(
             id=row["id"],
             title=row["title"],
@@ -180,19 +182,21 @@ class Database:
     def get_node_runs(self, run_id: str) -> list[NodeRun]:
         with self.engine.connect() as connection:
             rows = connection.execute(
-                select(node_runs)
-                .where(node_runs.c.run_id == run_id)
-                .order_by(node_runs.c.position)
+                select(node_runs).where(node_runs.c.run_id == run_id).order_by(node_runs.c.position)
             ).mappings()
             return [self._node_from_row(row) for row in rows]
 
     def get_node_run(self, run_id: str, node_id: str) -> NodeRun:
         with self.engine.connect() as connection:
-            row = connection.execute(
-                select(node_runs).where(
-                    node_runs.c.run_id == run_id, node_runs.c.node_id == node_id
+            row = (
+                connection.execute(
+                    select(node_runs).where(
+                        node_runs.c.run_id == run_id, node_runs.c.node_id == node_id
+                    )
                 )
-            ).mappings().one()
+                .mappings()
+                .one()
+            )
         return self._node_from_row(row)
 
     def save_node_run(
