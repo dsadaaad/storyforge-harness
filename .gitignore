@@ -10,6 +10,7 @@ __pycache__/
 
 node_modules/
 dist/
+*.tsbuildinfo
 playwright-report/
 test-results/
 
@@ -19,12 +20,12 @@ test-results/
 *.key
 *.pem
 
-.tools/
-.cache/
-workspace/
-data/
-media/
-exports/
+/.tools/
+/.cache/
+/workspace/
+/data/
+/media/
+/exports/
 *.db
 *.sqlite
 *.sqlite3

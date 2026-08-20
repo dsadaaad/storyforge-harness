@@ -16,5 +16,11 @@ This file records design references and intended integration boundaries. It is n
 | topoteretes/cognee | Apache-2.0 | Optional memory provider |
 | openai/whisper | MIT | Optional transcription provider |
 | QwenAudio/CosyVoice | Apache-2.0 | Optional speech provider |
+| KlingAIResearch/LivePortrait | MIT observed during planning | Optional external portrait service; audit weights separately |
+| OpenTalker/SadTalker | Apache-2.0 observed during planning | Optional external lip-sync service; audit models separately |
+| Xiaoyangy/novel-studio | Reference only | Data-structure reference; no copied code |
+| giapnguyen74/xnovelist | Reference only | Workflow reference; no copied code |
+| approximatelylinear/story2video | Reference only | Story-to-shot design reference; no copied code |
+| poptechstudio/ai-cinema-studio-engine | Reference only | Human-gate and recovery design reference; no copied code |
 
 Before public release, regenerate this inventory from locked dependencies and review model-weight and hosted-service terms separately from source-code licenses.

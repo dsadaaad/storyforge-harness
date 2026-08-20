@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "storyforge-harness"
+version = "0.1.0"
+description = "Local-first durable harness for novel, animation, and film production"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+authors = [{ name = "StoryForge Harness contributors" }]
+dependencies = [
+  "alembic>=1.16,<2",
+  "ebooklib>=0.19,<1",
+  "fastapi>=0.116,<1",
+  "httpx>=0.28,<1",
+  "imageio-ffmpeg>=0.6,<1",
+  "keyring>=25.6,<26",
+  "pydantic>=2.11,<3",
+  "python-docx>=1.2,<2",
+  "PyYAML>=6.0,<7",
+  "sqlalchemy>=2.0,<3",
+  "typer>=0.16,<1",
+  "uvicorn>=0.35,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "mypy>=1.17,<2",
+  "pytest>=8.4,<9",
+  "pytest-asyncio>=1.1,<2",
+  "pytest-cov>=6.2,<7",
+  "ruff>=0.12,<1",
+  "types-PyYAML>=6.0,<7",
+]
+
+[project.scripts]
+storyforge = "storyforge.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/storyforge"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers --strict-config"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+filterwarnings = [
+  "ignore:Using `httpx` with `starlette.testclient` is deprecated.*",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["typer.Argument", "typer.Option"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["storyforge"]
