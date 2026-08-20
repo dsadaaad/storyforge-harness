@@ -2,7 +2,7 @@
 
 StoryForge Harness 是一个 Windows 本地优先、可恢复、可审计的 AI 叙事制作工作室。它把灵感、长篇小说、剧本、分镜、动漫/真人镜头、配音、音乐、字幕和成片组织成同一条版本化工作流。
 
-> 当前状态：`v0.1.0` 开发中。开发仓库保持私有，完成许可证、密钥和素材权利审计后再决定是否公开。
+> 当前状态：`v0.1.0` 开发中。开发仓库应保持私有，完成许可证、密钥和素材权利审计后再决定是否公开。
 
 ## 核心原则
 
@@ -40,7 +40,8 @@ storyforge export
 HTTP API 固定在 `/api/v1`，OpenAPI 文档位于 `/docs`，运行进度通过 SSE 暴露。
 详细架构与 GitHub 参考项目映射见
 [docs/reference-architecture.md](docs/reference-architecture.md)，供应商状态见
-[docs/providers.md](docs/providers.md)。
+[docs/providers.md](docs/providers.md)。从安装到完整单集制作的操作步骤见
+[中文使用手册](docs/USAGE.zh-CN.md)。
 
 ## v0.1.0 已实现边界
 
